@@ -1053,15 +1053,16 @@ local Library = (function()
         local vp0 = viewport()
         local isMobile = UIS.TouchEnabled and not UIS.KeyboardEnabled
         local defW, defH = cfg.Width or 1000, cfg.Height or 660
-        if isMobile then defW, defH = math.max(vp0.X - 24, 420), math.max(vp0.Y - 70, 280) end
+        if isMobile then defW, defH = math.clamp(math.floor(vp0.X * 0.62), 420, math.max(vp0.X - 24, 420)), math.max(vp0.Y - 40, 280) end
         local winSize = UDim2.fromOffset(defW, defH)
         if type(saved.__size) == "table" and tonumber(saved.__size[1]) and tonumber(saved.__size[2]) then
             local sw, sh = tonumber(saved.__size[1]), tonumber(saved.__size[2])
-            if not ((sw == 640 and sh == 440) or (sw == 580 and sh == 380)) then
+            local oldWide = isMobile and sw >= vp0.X - 40
+            if not ((sw == 640 and sh == 440) or (sw == 580 and sh == 380) or oldWide) then
                 winSize = UDim2.fromOffset(math.max(sw, 420), math.max(sh, 280))
             end
         end
-        local winPos = UDim2.new(0.5, 0, 0.5, isMobile and 22 or 0)
+        local winPos = UDim2.new(0.5, 0, 0.5, isMobile and 8 or 0)
         if type(saved.__pos) == "table" then
             local a = saved.__pos
             winPos = UDim2.new(tonumber(a[1]) or 0.5, tonumber(a[2]) or 0, tonumber(a[3]) or 0.5, tonumber(a[4]) or 0)
